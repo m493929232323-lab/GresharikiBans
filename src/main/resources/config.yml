@@ -44,12 +44,20 @@ broadcast:
   # Объявлять наказания всему серверу
   enabled: true
 
-# Команды, разрешённые в муте
-muted-commands-whitelist:
+  # Команды, запрещённые в муте (говорящие)
+muted-blocked-commands:
   - msg
+  - tell
+  - w
+  - m
   - r
   - reply
-  - help
+  - pm
+  - tmsg
+  - bc
+  - broadcast
+  - me
+  - say
 
 messages:
   prefix: "&8[&6GresharikiBans&8] &r"
