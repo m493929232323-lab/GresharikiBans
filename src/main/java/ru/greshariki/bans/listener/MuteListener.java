@@ -33,14 +33,23 @@ public class MuteListener implements Listener {
     public void onCommand(PlayerCommandPreprocessEvent event) {
         Punishment mute = plugin.getManager().findActiveMute(event.getPlayer().getName());
         if (mute == null) return;
+
         String message = event.getMessage();
         String cmd = message.startsWith("/") ? message.substring(1) : message;
         if (cmd.contains(" ")) {
             cmd = cmd.substring(0, cmd.indexOf(' '));
         }
         cmd = cmd.toLowerCase(Locale.ROOT);
-        List<String> whitelist = plugin.getConfig().getStringList("muted-commands-whitelist");
-        if (whitelist.contains(cmd)) return;
+
+        // срезаем namespace: /chatty:msg -> msg
+        int colon = cmd.indexOf(':');
+        if (colon != -1) {
+            cmd = cmd.substring(colon + 1);
+        }
+
+        List<String> blocked = plugin.getConfig().getStringList("muted-blocked-commands");
+        if (!blocked.contains(cmd)) return; // команда не говорящая — мут её не трогает
+
         event.setCancelled(true);
         sendMuteInfo(event.getPlayer(), mute);
     }
