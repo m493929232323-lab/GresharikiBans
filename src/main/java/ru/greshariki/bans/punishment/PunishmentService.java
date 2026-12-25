@@ -454,4 +454,13 @@ public class PunishmentService {
         String msg = Messages.msg(key, "{player}", who, "{ip}", String.valueOf(p.ip), "{issuer}", issuer.getName());
         Bukkit.broadcastMessage(msg);
     }
+
+    private static String joinReason(String[] args, int startIndex) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = startIndex; i < args.length; i++) {
+            if (i > startIndex) sb.append(' ');
+            sb.append(args[i]);
+        }
+        return sb.toString();
+    }
 }
