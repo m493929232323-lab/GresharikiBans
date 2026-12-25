@@ -1,0 +1,120 @@
+# ==============================
+# GresharikiBans
+# ==============================
+
+storage:
+  # sqlite - база лежит рядом с плагином и работает сразу
+  # mysql  - нужен mariadb/mysql (драйвер есть в Paper)
+  type: sqlite
+  mysql:
+    host: localhost
+    port: 3306
+    database: gresharikibans
+    user: root
+    password: ""
+
+# Набор длительностей, на которые выдаются права
+# gresharikibans.maxduration.<база>.<токен>.
+# Токен perm даёт право наказывать навсегда обычными командами.
+# Среди прав берётся МАКСИМУМ.
+duration-tokens:
+  - 30m
+  - 1h
+  - 6h
+  - 1d
+  - 3d
+  - 7d
+  - 14d
+  - 30d
+  - 90d
+  - perm
+
+# Набор длительностей для прав gresharikibans.cooldown.<база>.<токен>.
+# Среди прав берётся МИНИМУМ (самый короткий кулдаун).
+# Кулдауны действуют только на обычные команды, на g-команды их нет.
+cooldown-tokens:
+  - 30s
+  - 5m
+  - 15m
+  - 30m
+  - 1h
+  - 6h
+
+broadcast:
+  # Объявлять наказания всему серверу
+  enabled: true
+
+# Команды, разрешённые в муте
+muted-commands-whitelist:
+  - msg
+  - r
+  - reply
+  - help
+
+messages:
+  prefix: "&8[&6GresharikiBans&8] &r"
+  usage.ban: "{prefix}&cИспользование: /ban <ник> <время|perm> <причина>"
+  usage.banip: "{prefix}&cИспользование: /banip <ник|ip> <время|perm> <причина>"
+  usage.unban: "{prefix}&cИспользование: /unban <ник|ip>"
+  usage.unbanip: "{prefix}&cИспользование: /unbanip <ip>"
+  usage.kick: "{prefix}&cИспользование: /kick <ник> <причина>"
+  usage.mute: "{prefix}&cИспользование: /mute <ник> <время> <причина>"
+  usage.unmute: "{prefix}&cИспользование: /unmute <ник>"
+  usage.warn: "{prefix}&cИспользование: /warn <ник> <причина>"
+  usage.unwarn: "{prefix}&cИспользование: /unwarn <ник>"
+  usage.gban: "{prefix}&cИспользование: /gban <ник> <причина>"
+  usage.gbanip: "{prefix}&cИспользование: /gbanip <ник|ip> <причина>"
+  usage.gunban: "{prefix}&cИспользование: /gunban <ник|ip>"
+  usage.gmute: "{prefix}&cИспользование: /gmute <ник> <причина>"
+  usage.gunmute: "{prefix}&cИспользование: /gunmute <ник>"
+  usage.gtempban: "{prefix}&cИспользование: /gtempban <ник> <время> <причина>"
+  usage.gtempmute: "{prefix}&cИспользование: /gtempmute <ник> <время> <причина>"
+  usage.gkick: "{prefix}&cИспользование: /gkick <ник> <причина>"
+  usage.gwarn: "{prefix}&cИспользование: /gwarn <ник> <причина>"
+  usage.gunwarn: "{prefix}&cИспользование: /gunwarn <ник>"
+  no-permission: "{prefix}&cНедостаточно прав."
+  # --- Иммунитет и общее ---
+  self-punish: "{prefix}&cНаказывать самого себя - плохая идея."
+  immune: "{prefix}&c{player} под защитой иммунитета. Только g-команды его пробивают."
+  no-duration-perm: "{prefix}&cУ тебя нет права выдавать наказания этого типа."
+  duration-limit: "{prefix}&cТвой максимум - {max}. Запрошенное время больше."
+  cooldown: "{prefix}&cПодожди ещё {time} перед следующей командой."
+  no-reason: "{prefix}&cПричина обязательна - укажи её в конце команды."
+  invalid-time: "{prefix}&cНеверный формат времени. Пример: 1h30m, 7d, perm"
+  player-not-found: "{prefix}&cИгрок {player} не найден."
+  ip-player-offline: "{prefix}&cИгрок {player} не в сети. Укажи IP вручную или дождись захода."
+  ip-unavailable: "{prefix}&cНе удалось определить IP игрока."
+  admin-punishment-protected: "{prefix}&cЭто административное наказание - используй g-команду снятия."
+  ordinary-punishment: "{prefix}&cЭто обычное наказание - используй обычную команду снятия."
+  already-banned: "{prefix}&c{player} уже забанен."
+  already-muted: "{prefix}&c{player} уже в муте."
+  not-banned: "{prefix}&e{player} не забанен."
+  not-muted: "{prefix}&e{player} не в муте."
+  no-warns: "{prefix}&eУ {player} нет активных предупреждений."
+  # --- Успех ---
+  ban-success: "{prefix}&cБан выдан: &f{player} &7({time}) &7- {reason}"
+  banip-success: "{prefix}&cIP-бан выдан: &f{ip} &7({time}) &7- {reason}"
+  mute-success: "{prefix}&6Мут выдан: &f{player} &7({time}) &7- {reason}"
+  warn-success: "{prefix}&eПредупреждение выдано: &f{player} &7- {reason}"
+  kick-success: "{prefix}&f{player} &7кикнут - {reason}"
+  unban-success: "{prefix}&aБан снят с &f{player}&a."
+  unbanip-success: "{prefix}&aБан снят с &f{ip}&a."
+  unmute-success: "{prefix}&aМут снят с &f{player}&a."
+  unwarn-success: "{prefix}&aПредупреждение снято с &f{player}&a."
+  # --- Уведомления жертвам ---
+  banned-screen: "&cТы забанен на этом сервере!\n&7Причина: &f{reason}\n&7Модератор: &f{issuer}\n&7Срок: &f{time}"
+  kicked-screen: "&cТебя кикнули с сервера!\n&7Причина: &f{reason}\n&7Модератор: &f{issuer}"
+  muted-notification: "{prefix}&6Тебя замутили &7({time})&6 - {reason}"
+  warned-notification: "{prefix}&eТебе выдано предупреждение - {reason} &7(всего: {count})"
+  mute-active: "{prefix}&cТы в муте! До размута: &f{time}"
+  mute-active-permanent: "{prefix}&cТы в муте навсегда! Причина: &f{reason}"
+  # --- Бродкасты ---
+  broadcast-ban: "{prefix}&c{issuer} забанил &f{player} &7({time}) &7- {reason}"
+  broadcast-banip: "{prefix}&c{issuer} забанил IP &f{ip} &7({time}) &7- {reason}"
+  broadcast-mute: "{prefix}&6{issuer} замутил &f{player} &7({time}) &7- {reason}"
+  broadcast-warn: "{prefix}&e{issuer} выдал предупреждение &f{player} &7- {reason}"
+  broadcast-kick: "{prefix}&7{issuer} кикнул &f{player} &7- {reason}"
+  broadcast-unban: "{prefix}&a{issuer} разбанил &f{player}&a."
+  broadcast-unbanip: "{prefix}&a{issuer} разбанил IP &f{ip}&a."
+  broadcast-unmute: "{prefix}&a{issuer} размутил &f{player}&a."
+  broadcast-unwarn: "{prefix}&a{issuer} снял предупреждение с &f{player}&a."

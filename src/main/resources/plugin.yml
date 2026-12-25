@@ -1,0 +1,111 @@
+name: GresharikiBans
+version: 1.0.0
+main: ru.greshariki.bans.GresharikiBans
+api-version: '1.20'
+author: Greshariki
+description: Наказания с иммунитетами, лимитами длительности и кулдаунами через LuckPerms
+
+commands:
+  ban:
+    description: Забанить игрока на время (или навсегда с правом perm)
+    usage: /ban <ник> <время|perm> <причина>
+    permission: gresharikibans.ban
+  banip:
+    description: Забанить IP игрока
+    usage: /banip <ник|ip> <время|perm> <причина>
+    permission: gresharikibans.banip
+  unban:
+    description: Снять обычный бан
+    usage: /unban <ник|ip>
+    permission: gresharikibans.unban
+  unbanip:
+    description: Снять обычный бан с IP
+    usage: /unbanip <ip>
+    permission: gresharikibans.unbanip
+  kick:
+    description: Кикнуть игрока с сервера
+    usage: /kick <ник> <причина>
+    permission: gresharikibans.kick
+  mute:
+    description: Замутить игрока
+    usage: /mute <ник> <время> <причина>
+    permission: gresharikibans.mute
+  unmute:
+    description: Размутить игрока
+    usage: /unmute <ник>
+    permission: gresharikibans.unmute
+  warn:
+    description: Выдать предупреждение игроку
+    usage: /warn <ник> <причина>
+    permission: gresharikibans.warn
+  unwarn:
+    description: Снять последнее предупреждение игрока
+    usage: /unwarn <ник>
+    permission: gresharikibans.unwarn
+  gban:
+    description: Административный бан навсегда (обходит иммунитет)
+    usage: /gban <ник> <причина>
+    permission: gresharikibans.gban
+  gbanip:
+    description: Административный бан IP навсегда (обходит иммунитет)
+    usage: /gbanip <ник|ip> <причина>
+    permission: gresharikibans.gbanip
+  gunban:
+    description: Снять любой бан, включая административный
+    usage: /gunban <ник|ip>
+    permission: gresharikibans.gunban
+  gmute:
+    description: Административный мут навсегда (обходит иммунитет)
+    usage: /gmute <ник> <причина>
+    permission: gresharikibans.gmute
+  gunmute:
+    description: Снять любой мут, включая административный
+    usage: /gunmute <ник>
+    permission: gresharikibans.gunmute
+  gtempban:
+    description: Административный бан на время (обходит иммунитет)
+    usage: /gtempban <ник> <время> <причина>
+    permission: gresharikibans.gtempban
+  gtempmute:
+    description: Административный мут на время (обходит иммунитет)
+    usage: /gtempmute <ник> <время> <причина>
+    permission: gresharikibans.gtempmute
+  gkick:
+    description: Кик с обходом иммунитета
+    usage: /gkick <ник> <причина>
+    permission: gresharikibans.gkick
+  gwarn:
+    description: Административное предупреждение
+    usage: /gwarn <ник> <причина>
+    permission: gresharikibans.gwarn
+  gunwarn:
+    description: Снять последнее предупреждение, включая административное
+    usage: /gunwarn <ник>
+    permission: gresharikibans.gunwarn
+
+permissions:
+  gresharikibans.*:
+    description: Все права плагина
+    children:
+      gresharikibans.ban: true
+      gresharikibans.banip: true
+      gresharikibans.unban: true
+      gresharikibans.unbanip: true
+      gresharikibans.kick: true
+      gresharikibans.mute: true
+      gresharikibans.unmute: true
+      gresharikibans.warn: true
+      gresharikibans.unwarn: true
+      gresharikibans.gban: true
+      gresharikibans.gbanip: true
+      gresharikibans.gunban: true
+      gresharikibans.gmute: true
+      gresharikibans.gunmute: true
+      gresharikibans.gtempban: true
+      gresharikibans.gtempmute: true
+      gresharikibans.gkick: true
+      gresharikibans.gwarn: true
+      gresharikibans.gunwarn: true
+  gresharikibans.immune:
+    description: Иммунитет к обычным наказаниям (g-команды его пробивают)
+    default: false
